@@ -1,0 +1,67 @@
+---
+title: Mixed-Precision BLAS
+description: Mixed-precision Basic Linear Algebra Subroutines, composing MTL5 for linear algebra and Universal for parameterized number systems
+template: splash
+hero:
+  tagline: "Develop and benchmark BLAS kernels under custom arithmetic: half precision, bfloat16, posits, quire super-accumulators, and more."
+  actions:
+    - text: Get Started
+      link: /mp-blas/getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/stillwater-sc/mp-blas
+      icon: external
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## What mp-blas is
+
+**Mixed-precision Basic Linear Algebra Subroutines.** mp-blas composes two
+header-only libraries — [MTL5](https://github.com/stillwater-sc/mtl5) for
+linear algebra and [Universal](https://github.com/stillwater-sc/universal) for
+parameterized number systems — to develop and benchmark mixed-precision BLAS
+kernels under custom arithmetic (half precision, bfloat16, posits, quire
+super-accumulators, ...).
+
+MTL5 deliberately has **no dependency on Universal**: it is the general
+linear-algebra layer. mp-blas is the integration layer where MTL5's kernels
+meet Universal's number types.
+
+## The questions it studies
+
+The three precisions of a mixed-precision inner product (the element type,
+the accumulator, and the result) are independent. The studies on this site
+sweep them separately: how wide an accumulator a reduction needs as the length
+grows, where an exact super-accumulator (Universal `quire`) earns its cost,
+what each accumulation configuration costs in a matrix product, and how much
+an interval computation can *prove*.
+
+<CardGrid>
+  <Card title="Integration layer" icon="puzzle">
+    MTL5's kernels meet Universal's number types here, so MTL5 stays free of any
+    dependency on Universal.
+  </Card>
+  <Card title="Organized by BLAS level" icon="list-format">
+    Level 1 vector-vector (axpy, dot, nrm2, scal), level 2 matrix-vector (gemv,
+    trsv, ger), and level 3 matrix-matrix (gemm, trsm, syrk).
+  </Card>
+  <Card title="Accumulator studies" icon="setting">
+    Native, fma, promoted `double`, and exact `quire` accumulation, swept
+    across element types and vector lengths.
+  </Card>
+  <Card title="Verified computing" icon="approve-check">
+    Interval BLAS kernels measure how tight an enclosure each accumulation
+    strategy delivers.
+  </Card>
+</CardGrid>
+
+## On this site
+
+| Section | What it covers |
+|---------|----------------|
+| **Getting Started** | Building mp-blas, its dependencies, and running the tests and demos |
+| **Studies** | Level-1 accumulator study, dot-product characterization, interval BLAS, level-3 accumulator benchmark |
+| **Background** | Verified computing and interval arithmetic: the numerical analysis behind the studies |
+| **Project** | Milestones and known integration work |
