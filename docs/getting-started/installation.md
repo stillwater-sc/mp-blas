@@ -1,9 +1,4 @@
----
-title: Installation
-description: How to build mp-blas and use it from your own CMake project
-sidebar:
-  order: 1
----
+# Installation
 
 mp-blas is a header-only C++20 library. Its two dependencies,
 [MTL5](https://github.com/stillwater-sc/mtl5) (linear algebra) and

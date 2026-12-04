@@ -1,13 +1,8 @@
----
-title: Quick Start
-description: Run the dot-product demo and call MTL5's level-1 kernels on Universal number types
-sidebar:
-  order: 2
----
+# Quick Start
 
 ## Run the dot-product accumulation demo
 
-After [building](/mp-blas/getting-started/installation/), run the level-1 demo.
+After [building](installation.md), run the level-1 demo.
 The optional argument is the vector length (default 65536):
 
 ```bash
@@ -44,7 +39,7 @@ double dm = mtl::dot<double>(x, y); // accumulate in double
 
 The template argument of `mtl::dot` selects the accumulator, independently of
 the element type. The [level-1 accumulator
-study](/mp-blas/studies/level1-accumulator-study/) sweeps that choice,
+study](../level1-accumulator-study.md) sweeps that choice,
 including Universal's exact `quire`.
 
 ## Layout
@@ -57,6 +52,6 @@ applications/level1/      level-1 demos and studies
 applications/level2/      level-2 studies
 applications/level3/      level-3 studies and the matmul_accumulator_bench benchmark
 tests/level1/ ... level3/ smoke tests and study tests, per level
-docs/                     study write-ups
-docs-site/                this site
+docs/                     this site's content, including the study write-ups
+docs-site/                the Astro/Starlight site generated from docs/
 ```
