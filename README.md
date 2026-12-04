@@ -2,6 +2,8 @@
 
 [![CMake](https://github.com/stillwater-sc/mp-blas/actions/workflows/cmake.yml/badge.svg)](https://github.com/stillwater-sc/mp-blas/actions/workflows/cmake.yml)
 
+**Documentation:** https://stillwater-sc.github.io/mp-blas/
+
 **Mixed-precision Basic Linear Algebra Subroutines.** mp-blas composes two
 header-only libraries — [MTL5](https://github.com/stillwater-sc/mtl5) for
 linear algebra and [Universal](https://github.com/stillwater-sc/universal) for
