@@ -30,6 +30,10 @@ a pointer to the number.
 > because these failures are silent. And a local KaTeX install is **not** a
 > faithful proxy for GitHub's renderer — they can differ in version and in which
 > macros are enabled — so the only conclusive test is the rendered page on GitHub.
+>
+> On the [docs site](https://stillwater-sc.github.io/mp-blas/background/verified-computing/)
+> the same formulas are rendered by KaTeX: the build turns each ```` ```math ```` block
+> into a `$$` block. GitHub remains the reference rendering.
 
 > **On citations.** Every DOI in §11 was looked up against the Crossref API and
 > then checked to resolve, rather than recalled — a DOI that silently resolves to

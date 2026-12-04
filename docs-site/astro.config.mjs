@@ -21,7 +21,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/stillwater-sc/mp-blas' },
       ],
       editLink: {
-        baseUrl: 'https://github.com/stillwater-sc/mp-blas/edit/main/docs-site/',
+        baseUrl: 'https://github.com/stillwater-sc/mp-blas/edit/main/docs/',
       },
       sidebar: [
         {
@@ -30,11 +30,19 @@ export default defineConfig({
         },
         {
           label: 'Studies',
-          autogenerate: { directory: 'studies' },
+          items: [
+            'studies/level1-accumulator-study',
+            'studies/dot-product-characterization',
+            'studies/interval-blas-study',
+            'studies/level3-accumulator-benchmark',
+          ],
         },
         {
           label: 'Background',
-          autogenerate: { directory: 'background' },
+          items: [
+            'background/verified-computing',
+            'background/interval-arithmetic',
+          ],
         },
         {
           label: 'Project',
