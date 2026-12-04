@@ -23,6 +23,8 @@ add_library(sw::mp_blas ALIAS ${PROJECT_NAME})
 
 target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_20)
 
+# Defines CMAKE_INSTALL_INCLUDEDIR, which the INSTALL_INTERFACE below needs.
+include(GNUInstallDirs)
 target_include_directories(${PROJECT_NAME} INTERFACE
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
@@ -158,8 +160,6 @@ endif()
 
 ####
 # Install
-include(GNUInstallDirs)
-
 install(TARGETS ${PROJECT_NAME} EXPORT mp_blasTargets)
 
 install(DIRECTORY include/
